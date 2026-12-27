@@ -1,0 +1,14 @@
+<!-- Gamma prepaint: issue a short lease on the artwork only, never on controls or the workspace. -->
+    <script id="gamma-prepaint">
+    (()=>{try{
+      const q=new URLSearchParams(location.search);
+      if(q.has('win')||q.has('connecting')||window!==top||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+      const gate=document.createElement('style');gate.id='gamma-first-frame';
+      gate.textContent=`@media (prefers-reduced-motion:no-preference){.portal-connecting-stack:not(:has(button))>.portal-connecting-wing,.portal-connecting-stack:not(:has(button))>.portal-connecting-copy{visibility:hidden!important}.portal-connecting-stack:not(:has(button)) .portal-connecting-canvas{width:1px!important;height:1px!important}}`;
+      document.head.append(gate);
+      let limit=setTimeout(release,9000);
+      function release(){gate.remove();clearTimeout(limit);watch.disconnect();window.removeEventListener('keydown',release,true);window.removeEventListener('pointerdown',release,true)}
+      const watch=new MutationObserver(()=>{if(document.querySelector('[data-gamma-boot]'))return release();if(!document.querySelector('.portal-connecting-stack'))return;watch.disconnect();clearTimeout(limit);limit=setTimeout(release,1600)});
+      watch.observe(document.documentElement,{childList:true,subtree:true});window.addEventListener('keydown',release,true);window.addEventListener('pointerdown',release,true);
+    }catch{document.getElementById('gamma-first-frame')?.remove()}})();
+    </script>

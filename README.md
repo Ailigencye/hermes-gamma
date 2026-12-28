@@ -2,6 +2,13 @@
 
 # Hermes Gamma
 
+[![Release](https://img.shields.io/github/v/release/Ailigencye/hermes-gamma?style=flat-square&color=8B5CF6)](https://github.com/Ailigencye/hermes-gamma/releases/latest)
+[![Stars](https://img.shields.io/github/stars/Ailigencye/hermes-gamma?style=flat-square&color=EAB308)](https://github.com/Ailigencye/hermes-gamma/stargazers)
+[![Downloads](https://img.shields.io/github/downloads/Ailigencye/hermes-gamma/total?style=flat-square&color=22C55E)](https://github.com/Ailigencye/hermes-gamma/releases)
+[![License](https://img.shields.io/github/license/Ailigencye/hermes-gamma?style=flat-square&color=3B82F6)](https://github.com/Ailigencye/hermes-gamma/blob/main/LICENSE)
+![Platform](https://img.shields.io/badge/Platform-Windows%2011-0078D4?style=flat-square)
+![JavaScript](https://img.shields.io/badge/JavaScript-Canvas%202D-F7DF1E?style=flat-square)
+
 **四条轨道展开，成为你的 Hermes 桌面。**
 
 A theme-aware startup animation for Hermes Agent Desktop.

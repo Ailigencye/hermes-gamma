@@ -13,94 +13,55 @@
 
 A theme-aware startup animation for Hermes Agent Desktop.
 
-[**在线体验 · Live demo**](https://ailigencye.github.io/hermes-gamma/preview.html)　·　[**下载 v2.3.0**](https://github.com/Ailigencye/hermes-gamma/releases/download/v2.3.0/Hermes-Gamma-v2.3.0.zip)　·　[安装教程](#安装教程)　·　[English](#english)
+[**在线体验 · Live demo**](https://ailigencye.github.io/hermes-gamma/preview.html)　·　[**下载 v3.1.0**](https://github.com/Ailigencye/hermes-gamma/releases/download/v3.1.0/Hermes-Gamma-v3.1.0.zip)　·　[安装教程](#安装教程)　·　[English](#english)
 
 [![点击动图，在线体验一束光凝成晶体、轨道展开为桌面的过程](docs/demo.gif)](https://ailigencye.github.io/hermes-gamma/preview.html)
 
-<sub>非官方桌面插件 · Windows 11 实测 · Canvas 2D</sub>
+<sub>非官方扩展 · Windows 11 指定构建 · WebContentsView + OffscreenCanvas</sub>
 
 </div>
 
-## 试试在不同的瞬间展开
+## 一束光，两个渲染进程
 
-打开 [交互预览](https://ailigencye.github.io/hermes-gamma/preview.html)，保持「持续等待」开启。等光点沿轨道交会时，点击 **模拟就绪**。再按 `R` 重播，换个时机试一次。
+光点抵达中心，四条轨道围绕晶体转动。等网关连通、连接层退出、输入框位置稳定，轨道从当前姿态展开，最后一道光停在您可以打字的地方。
 
-每次展开都从轨道当下的位置开始。外环沿窗口边缘拉开，内侧的弧线逐渐贴合侧栏、顶栏和输入框。晶体收成一个光点，最后停在可以打字的地方。
+**v3.1.0** 把动画放进独立的透明渲染视图，Worker 负责绘制，真实桌面在下层加载。鼠标左、中、右键不再跳过动画。需要提前退出时按 `Esc`，连接流程仍会继续。连接失败、引导、重试会交还 Hermes；系统开启减少动态效果时不播放。
 
-预览页可以切换主题、拖动进度条、调慢播放速度，按 `H` 隐藏控件。也可以解压下载包，双击 `preview.html` 离线观看。网页和 GIF 使用示意桌面，不会连接你的 Hermes。
-
-## 装进桌面后
-
-- **跟随当前主题。** 轨道、晶体、文字与高光直接取色于 Hermes 桌面的 CSS 变量。切换明暗主题，不用另配色板。
-- **等到真的能输入。** 网关连接期间，轨道持续运转，不会重复开场。等连接遮罩退出、编辑器位置稳定后，动画才展开，露出实际工作区。
-- **随时跳过。** 点击或按 `Esc` 即可退出动画，不会跳过连接流程。遇到错误、重试或首次引导，Gamma 把控制权交还 Hermes。开启系统「减少动态效果」时不播放。
+[在线预览](https://ailigencye.github.io/hermes-gamma/preview.html) 里点「模拟就绪」，再按 `R` 换个时机重播。按 `H` 隐藏控件。网页和 GIF 仅展示视觉设计，使用模拟桌面，不运行 Electron，也不代表实际帧率。
 
 ## 安装教程
 
-需要支持桌面插件 SDK 的 **Hermes Agent Desktop**。普通安装只需复制一个文件夹，不需要 Node.js、Python 或 API 密钥。
+> **先检查兼容性。** 3.1 是本地生成的并排桌面副本，不是通用单文件插件。仅验证 Windows 11 上特定的 `win-unpacked` 构建（Hermes 源码参考 `064c0c9df2d1df27a813b5978bcd11fd757dcb2d`）。普通安装版、商店版和其他构建可能无法通过检查。只想装插件或校验失败？请用 [v2.3.0 普通版](https://github.com/Ailigencye/hermes-gamma/releases/tag/v2.3.0)。
 
-1. [下载安装包](https://github.com/Ailigencye/hermes-gamma/releases/download/v2.3.0/Hermes-Gamma-v2.3.0.zip) 并解压。也可到 [发布页](https://github.com/Ailigencye/hermes-gamma/releases/latest) 查看版本说明和 `SHA256SUMS.txt`。
-2. 从系统托盘完全退出 Hermes。找到桌面实际使用的 `HERMES_HOME`，也就是存放 `config.yaml` 的目录。
-3. 将解压后的整个 `gamma-boot` 文件夹放到 `desktop-plugins` 下。没有 `desktop-plugins` 就新建一个。如果已有同名插件，先移到插件目录外备份。
-4. 重新启动 Hermes。安装后目录应如下，注意不要多套一层文件夹：
+1. 下载并解压 [Hermes-Gamma-v3.1.0.zip](https://github.com/Ailigencye/hermes-gamma/releases/download/v3.1.0/Hermes-Gamma-v3.1.0.zip)。使用 Node.js 24，在解压后含 `v31` 的目录打开终端。将以下路径换为您可信的、只含程序文件的 Hermes 目录。**不要选用户数据目录**。
 
-```text
-HERMES_HOME/
-├── config.yaml
-└── desktop-plugins/
-    └── gamma-boot/
-        └── plugin.js
+```powershell
+node v31/install.cjs "D:\Apps\win-unpacked"
 ```
 
-**卸载或回退：** 退出 Hermes，将 `gamma-boot` 移出 `desktop-plugins`。如果之前做过备份，把旧版放回原位即可。使用过原生增强的用户，请先按下方说明恢复程序文件。
+2. 看到 `Compatible host` 才继续。完全退出 Hermes。若已装本包同版 `gamma-boot`，保留即可；否则将旧插件移至插件目录外备份，再将包内 `gamma-boot` 复制到当前 `HERMES_HOME/desktop-plugins/`，确保 `gamma-boot/plugin.js` 只有一层。它是 **2.3.0 兼容入口**，单独复制不会启用 3.1。保留本包原始内容，修改后可能无法匹配。
+3. 确保程序的上级目录可写，留出一份程序副本的空间。执行：
 
-### 是否需要原生增强？
-
-大多数人先装普通插件即可。两种方式使用同一套动画，区别在于谁先接管启动画面。
-
-| | 普通插件（推荐） | [可选原生增强](optional/README.md) |
-|---|---|---|
-| 修改 Hermes 程序文件 | 不修改 | 修改两份桌面渲染资源 |
-| 启动第一帧 | 可能短暂看见原生羽翼 | Gamma 正常接管时不创建羽翼画布 |
-| 适用范围 | 需要兼容的桌面 SDK 和界面结构 | 仅适配通过文件校验的特定 Windows 构建 |
-
-> 原生增强不是通用补丁。请先备份，校验不通过就保留普通插件。Hermes 升级后，不要用旧版资源覆盖新版程序。
-
-## 常见问题
-
-**复制后为什么没有播放？** 先检查文件夹层级、插件是否启用，以及系统是否开启了「减少动态效果」。如果安装时已经连接完成，Gamma 不会在当前会话补播。请从托盘退出后重新启动。
-
-**网页和实机为什么看起来不完全一样？** 网页使用预设主题和示意布局。插件则测量实际窗口、侧栏和输入框的位置，等待时长也取决于这次连接。GIF 只展示动作，不代表实机帧率。
-
-**遇到兼容性问题？** 请在 [Issues](https://github.com/Ailigencye/hermes-gamma/issues) 附上桌面版本、操作系统、安装方式和出问题的动画阶段。请勿上传密钥、配置文件或私人会话。
-
-## 开发与测试
-
-插件用 Canvas 2D 绘制轨道和晶体，分别缓存轨道前后两面的纹理与晶体切面。展开时，外环轮廓直接决定工作区的可见区域，不需要截取桌面快照。
-
-在源码仓库根目录使用 Node.js 24：
-
-```sh
-node build.cjs
-node --check gamma-boot/plugin.js
+```powershell
+node v31/install.cjs "D:\Apps\win-unpacked" --apply
 ```
 
-`build.cjs` 从 `source/` 生成插件，不会更新独立预览或 GIF。已安装 Microsoft Edge 和 `@playwright/test` 时，可运行 `node tests/lifecycle.cjs`。测试使用模拟 SDK，不发送聊天消息。
+4. 启动同级新目录 `Hermes-Gamma-3.1.0/Hermes.exe`。确保插件已启用。两份程序共用桌面设置，切换前请从托盘完全退出。原快捷方式仍然打开原版。
 
-实测环境为 Windows 11，参考 Hermes 源码提交 `064c0c9df2d1df27a813b5978bcd11fd757dcb2d`。插件依赖 Portal 连接层与编辑器的页面结构，桌面更新可能影响兼容性。其他平台尚未验证。
+**回退：** 退出副本，打开原来的 Hermes。若不再使用 Gamma，将新增的 `gamma-boot` 移出插件目录，必要时恢复自己的备份。安装器不会覆盖已有目标；遇到失败不要运行残缺副本。上游更新后请优先使用更新的原程序，勿将旧资源复制回新版。
+
+## 安装器改动了什么？
+
+`v31/install.cjs` 校验 EXE、ASAR 和关键资源，接受指定原始构建或匹配的 2.3 原生增强构建。只在新副本写入启动页、连接组件、插件加载模块、主进程、预加载脚本和独立动画页面。仅当加载器识别到本包的 2.3.0 入口源码时，副本才改用 3.1 适配器。原程序不被修改。安装器不下载程序，不需要管理员权限、API 密钥或模型服务；指纹检查不等于验证第三方程序的安全性。
+
+`v31/` 是本版源码。`build.cjs` 与 `source/` 仅构建 2.3 兼容入口，`optional/` 保留旧版说明和上游声明，请勿在 3.1 副本上重复打补丁。测试涵盖深浅色、鼠标、Esc、连接失败、输入焦点与视图释放。独立渲染仍共享 GPU，不能保证消除所有长帧。请在 [Issues](https://github.com/Ailigencye/hermes-gamma/issues) 提供系统、构建与出错阶段，不要上传会话或密钥。
 
 ## English
 
-[Try the interactive demo](https://ailigencye.github.io/hermes-gamma/preview.html) · [Download v2.3.0](https://github.com/Ailigencye/hermes-gamma/releases/download/v2.3.0/Hermes-Gamma-v2.3.0.zip) · [Release notes](https://github.com/Ailigencye/hermes-gamma/releases/latest)
+Gamma 3.1 renders the orbits in a transparent Electron view using a dedicated worker. The last light lands on the real editor. Press Esc to skip; mouse clicks no longer dismiss the animation. The browser demo is a visual mock-up.
 
-Hermes Gamma turns four moving orbits into the edges of your Hermes workspace. The plugin uses your desktop theme and waits for the gateway and editor to be ready. The last point of light lands in the message box.
+**Windows, one exact unpacked build only.** With Node.js 24, run the first command above against a trusted app-only folder. If compatible, quit Hermes, back up any existing plugin and copy the included `gamma-boot` into `$HERMES_HOME/desktop-plugins/`. Run the second command with `--apply`, then launch the sibling `Hermes-Gamma-3.1.0/Hermes.exe`. The 2.3 plugin is the compatibility entry, not the complete 3.1 release. Switch back by quitting the copy and launching the original. Never transplant old files after an update. Use [v2.3.0](https://github.com/Ailigencye/hermes-gamma/releases/tag/v2.3.0) if the check fails.
 
-In the browser demo, click **模拟就绪** to trigger the transition. Press `R` to replay or `H` to hide the controls. The demo uses a mock workspace and never connects to your desktop.
+## License
 
-**Install:** Quit Hermes from the system tray. Extract the ZIP and copy `gamma-boot/` into `$HERMES_HOME/desktop-plugins/`. Back up any existing copy outside that directory first. Restart Hermes. Press `Esc` or click to skip. To uninstall, quit Hermes and move the folder out again.
-
-The standard plugin leaves application files untouched. The optional native patch suppresses the original wings during startup and only supports one verified Windows build. Do not apply it if the file checks fail.
-
-## 关于项目
-
-由 [Ailigencye](https://github.com/Ailigencye) 维护。Hermes Gamma 是独立社区项目，与 Nous Research 无官方隶属关系。原生增强涉及的上游代码遵循 [Hermes 的 MIT 许可](optional/HERMES-LICENSE.txt)。
+[MIT](LICENSE) · Ailigencye · [Hermes Agent upstream notice](optional/HERMES-LICENSE.txt). Unofficial community project, not affiliated with Nous Research. No Hermes application binaries are distributed.

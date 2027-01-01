@@ -1,0 +1,15 @@
+<!doctype html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; worker-src blob:;"><style>html,body{margin:0;background:transparent;overflow:hidden}div,canvas{position:fixed;inset:0;width:100%;height:100%}#a{opacity:0}</style><div id="v"></div><div id="a"></div><canvas></canvas><script>
+const report=m=>window.orbit31.send(m),cv=document.querySelector('canvas');
+const src=/*CODE*/;const url=URL.createObjectURL(new Blob(['const render=('+src+')(msg=>postMessage(msg),()=>new OffscreenCanvas(1,1));onmessage=e=>render(e.data)'],{type:'text/javascript'}));
+const task=new Worker(url,{name:'Gamma-View'});let first=true,opening=false,dim;
+task.onerror=e=>report({failed:'worker'});
+task.onmessage=({data:m})=>{
+ if(first){first=false;URL.revokeObjectURL(url);a.animate([{opacity:0},{opacity:1}],{duration:1280,delay:460,fill:'both',easing:'ease-in-out'})}
+ if(m.stage==='unfold'&&!opening){opening=true;a.animate([{opacity:1},{opacity:0}],{delay:40,duration:750,fill:'forwards',easing:'ease-in-out'})}
+ if(m.aperture)v.style.visibility='hidden';
+
+ report(m)
+};
+let init=true;window.accept=messages=>{for(const m of messages){if(m.size)dim=m.size;if(m.palette){const {ring,bg,light}=m.palette;const radius=Math.min(dim[0]*.294,dim[1]*.248,286)*2.45;v.style.background=bg;a.style.background=`radial-gradient(circle ${radius}px at 50% 50%,${ring}${light?'1c':'2a'},${ring}${light?'0b':'11'} 41%,${ring}00)`}
+ if(init){init=false;m.canvas=cv.transferControlToOffscreen();task.postMessage(m,[m.canvas])}else task.postMessage(m)}};
+window.orbit31.listen(m=>accept([m]));</script>

@@ -1,0 +1,1 @@
+const {contextBridge,ipcRenderer:i}=require('electron');contextBridge.exposeInMainWorld('orbit31',{send:m=>i.send('gamma31:reply',m),listen:f=>i.on('gamma31:draw',(_,m)=>f(m))&&true});

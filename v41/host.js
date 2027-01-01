@@ -1,0 +1,1 @@
+;(()=>{const {contextBridge,ipcRenderer:i}=require('electron');let started=false;contextBridge.exposeInMainWorld('gamma31',{start:(m,fn)=>{if(started)return;started=true;const receive=(_,data)=>fn(data);i.on('gamma31:frame',receive);i.send('gamma31:start',m);return data=>{if(data.stop)i.removeListener('gamma31:frame',receive);i.send('gamma31:state',data)}}})})();
